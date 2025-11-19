@@ -1,7 +1,7 @@
 import os
 from enum import Enum
 
-DATADIR = "out"
+DATADIR = "data"
 
 class Type(Enum):
     POINT:str = "points"
@@ -32,4 +32,8 @@ def convert_folder(s57folder:str):
         convert(fullpath)
         print(f"Processed {i} / {count}")
 
-convert_folder("./s57")
+if __name__ == "__main__":
+    import sys
+
+    path = sys.argv[1]
+    convert_folder(path)
