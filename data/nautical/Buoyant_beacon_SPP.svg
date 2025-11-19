@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:ns3="http://ns.adobe.com/AdobeIllustrator/10.0/"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="67.508751mm"
+   height="179.72357mm"
+   viewBox="0 0 67.50875 179.72358"
+   version="1.1"
+   id="svg1986"
+   inkscape:version="0.92.4 (5da689c313, 2019-01-14)"
+   sodipodi:docname="Buoyant_beacon_SPP.svg">
+  <defs
+     id="defs1980" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="3.2028571"
+     inkscape:cx="47.462121"
+     inkscape:cy="490.20717"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="4200"
+     inkscape:window-height="2569"
+     inkscape:window-x="-16"
+     inkscape:window-y="-16"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata1983">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-65.476357,-98.688614)">
+    <path
+       sodipodi:type="star"
+       style="fill:#030402;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path2531"
+       sodipodi:sides="5"
+       sodipodi:cx="98.965019"
+       sodipodi:cy="250.07835"
+       sodipodi:r1="35.491779"
+       sodipodi:r2="17.745893"
+       sodipodi:arg1="0.82984992"
+       sodipodi:arg2="1.4581685"
+       inkscape:flatsided="false"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 122.92149,276.26526 -21.96201,-8.55345 -19.496728,13.2427 1.348173,-23.53027 -18.619374,-14.45027 22.79523,-5.98907 7.98932,-22.17346 12.740059,19.82883 23.55704,0.74632 -14.92144,18.24396 z"
+       inkscape:transform-center-x="3.8517887"
+       inkscape:transform-center-y="-5.4447923"
+       transform="rotate(6.7,103.08252,251.70971)" />
+    <rect
+       style="fill:#030402;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="rect2533"
+       width="24.617342"
+       height="58.321625"
+       x="86.986786"
+       y="139.30032" />
+    <path
+       style="fill:#030304;fill-opacity:1;stroke:#070400;stroke-width:2.0999999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 99.130236,197.45671 0.41305,18.42171"
+       id="path2535"
+       inkscape:connector-curvature="0" />
+    <path
+       sodipodi:type="star"
+       style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#f50200;stroke-width:5.5630002;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path5445"
+       sodipodi:sides="3"
+       sodipodi:cx="92.737175"
+       sodipodi:cy="104.52122"
+       sodipodi:r1="25.360954"
+       sodipodi:r2="12.680477"
+       sodipodi:arg1="0.52924678"
+       sodipodi:arg2="1.5764443"
+       inkscape:flatsided="false"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 114.62844,117.32554 92.665556,117.20149 70.702676,117.07744 81.791544,98.119056 92.880413,79.160668 103.75442,98.243103 Z"
+       inkscape:transform-center-x="0.086069584"
+       inkscape:transform-center-y="-8.154657"
+       transform="matrix(1.201771,0,0,1.2989021,-12.415803,-19.412161)" />
+    <switch
+       id="switch5469"
+       transform="matrix(0.19960697,0.11111814,-0.1242444,0.17851874,97.546331,95.319362)"
+       style="fill:#f40304;fill-opacity:1">
+      <foreignObject
+         requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/"
+         x="0"
+         y="0"
+         width="1"
+         height="1">
+        <ns3:pgfRef
+           xlink:href="#adobe_illustrator_pgf" />
+      </foreignObject>
+      <g
+         ns3:extraneous="self"
+         id="g5467"
+         style="fill:#f40304;fill-opacity:1">
+        <g
+           id="Calque_1"
+           ns3:layer="yes"
+           ns3:dimmedPercent="50"
+           ns3:rgbTrio="#4F008000FFFF"
+           style="fill:#f40304;fill-opacity:1">
+          <polygon
+             id="path10930"
+             points="22.388,0 29.313,0.85 35.088,4.15 39.913,9.25 44.225,15.313 45.05,16.563 80.113,111.137 10.213,42.313 5.1,37.262 1.413,31.313 0,24.237 0.838,16.962 3.788,10.4 8.65,5.112 15.125,1.512 "
+             style="fill:#f40304;fill-opacity:1" />
+        </g>
+      </g>
+    </switch>
+    <ellipse
+       style="fill:#f40304;fill-opacity:1;fill-rule:evenodd;stroke:#f60200;stroke-width:4.66300011;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path6044"
+       cx="99.552376"
+       cy="126.04074"
+       rx="2.0239091"
+       ry="0.94999814" />
+  </g>
+</svg>
