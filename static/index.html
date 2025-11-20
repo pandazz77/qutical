@@ -46,6 +46,7 @@
             source: new ol.source.ImageWMS({
                 url: qgisServerUrl,
                 params: {
+                    'map':"symbologieS57.qgs",
                     'LAYERS': 'Polygons',
                     'VERSION': '1.3.0',
                     'FORMAT': 'image/png',
