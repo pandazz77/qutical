@@ -17,7 +17,7 @@ WHERE_CONDS = {
 def convert_type(s57path:str,type:Type):
     cond = WHERE_CONDS[type.value]
     dest = f"{DATADIR}/{type.value}"
-    cmd = f"ogr2ogr -quiet -skipfailures -where \"{cond}\" {dest} {s57path}"
+    cmd = f"ogr2ogr -skipfailures -where \"{cond}\" {dest} {s57path}"
     os.system(cmd)
 
 def convert(s57path:str):
@@ -36,4 +36,9 @@ if __name__ == "__main__":
     import sys
 
     path = sys.argv[1]
-    convert_folder(path)
+    if os.path.isdir(path):
+        print("converting entire folder")
+        convert_folder(path)
+    else:
+        print("converting file")
+        convert(path)
