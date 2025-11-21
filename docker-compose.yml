@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  qgis-server:
+    user: 1001:1001
+    image: 3liz/qgis-map-server:3.44
+    environment:
+        # QGIS_OPTIONS_PATH: /projects
+        QUTICAL_CHARTS_DIR: /data
+        QGSRV_CACHE_ROOTDIR: /projects
+        QGSRV_SERVER_WORKERS: "1"
+        QGSRV_LOGGING_LEVEL: DEBUG
+        # QGSRV_CACHE_STRICT_CHECK: false
+    volumes:
+    - type: bind
+      source: "./data"
+      target: /data
+      read_only: true
+    - type: bind
+      source: "./projects"
+      target: "/projects"
+      read_only: true
+
+    ports:
+    - "127.0.0.1:9080:8080"

@@ -4,3 +4,4 @@ data/polygons
 
 symbology-style.db
 s57.gpkg
+*.qgs~
