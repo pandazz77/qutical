@@ -10,6 +10,8 @@ services:
         QGSRV_SERVER_WORKERS: "1"
         QGSRV_LOGGING_LEVEL: DEBUG
         QGSRV_CACHE_STRICT_CHECK: false
+        QGIS_SERVER_PARALLEL_RENDERING: true
+        QGIS_SERVER_MAX_THREADS: 10
     volumes:
     - type: bind
       source: "./data"
