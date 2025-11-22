@@ -12,7 +12,7 @@ def convert(s57path:str):
         f"{DATADIR}/s57.gpkg",
         s57path,
         format="GPKG",
-        accessMode=None
+        accessMode='append',
     )
 
 def convert_folder(s57folder:str):
