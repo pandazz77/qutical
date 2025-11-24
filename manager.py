@@ -1,8 +1,71 @@
 import os
+import csv
+
+OGR_S57_OPTIONS = (
+    "LNAM_REFS=OFF"
+)
 os.environ['OGR_SQLITE_JOURNAL'] = 'OFF' # speedup for append mode
+os.environ['OGR_S57_OPTIONS'] = ",".join(OGR_S57_OPTIONS)
 
 from osgeo import gdal, ogr
+from dataclasses import dataclass
 
+
+S57_ALL_ATTRS = (
+    "GRUP",
+    "OBJL",
+    "RVER",
+    "AGEN",
+    "FIDN",
+    "FIDS"
+)
+
+S57_LNAM_ATTRS = (
+    "LNAM",
+    "LNAM_REFS",
+    "FFPT_RIND"
+)
+
+
+@dataclass
+class S57obj:
+    Code: str
+    ObjectClass: str
+    Acronym: str
+    Attribute_A: str
+    Attribute_B: str
+    Attribute_C: str
+    Class: str
+    Primitives: str
+
+    @staticmethod
+    def _attrs(raw_attrs:str) -> list[str]:
+        if not raw_attrs: return []
+        raw_attrs = raw_attrs.removesuffix(";")
+        return raw_attrs.split(";")
+
+    @property
+    def a_attrs(self) -> list[str]:
+        return self._attrs(self.Attribute_A)
+
+    @property
+    def b_attrs(self) -> list[str]:
+        return self._attrs(self.Attribute_B)
+
+    @property
+    def c_attrs(self) -> list[str]:
+        return self._attrs(self.Attribute_C)
+    
+
+def getS57Objs() -> list[S57obj]:
+    with open("s57objectclasses.csv","r") as csvfile:
+        reader = csv.DictReader(csvfile)
+        S57objs:list[S57obj] = []
+
+        for row in reader:
+            S57objs.append(S57obj(**row))
+
+        return S57objs
 
 DATADIR = "data"
 
@@ -10,13 +73,26 @@ def _init():
     gpkg_path = f"{DATADIR}/s57.gpkg"
     if os.path.exists(gpkg_path):
         return
-    driver = ogr.GetDriverByName('GPKG')
-    ds = driver.CreateDataSource(gpkg_path)
-    layer = ds.CreateLayer('encs', geom_type=ogr.wkbNone)
+    driver: gdal.Driver = ogr.GetDriverByName('GPKG')
+    ds: gdal.Dataset = driver.CreateDataSource(gpkg_path)
+    layer: ogr.Layer = ds.CreateLayer('encs', geom_type=ogr.wkbNone)
 
     name_field = ogr.FieldDefn('name', ogr.OFTString)
     name_field.SetWidth(64)
     layer.CreateField(name_field)
+
+    S57objs = getS57Objs()
+    for obj in S57objs:
+        if obj.Acronym.startswith("$"):
+            continue
+        print("Creating",obj.Acronym)
+        layer: ogr.Layer = ds.CreateLayer(obj.Acronym)
+        
+        for attr in (*S57_ALL_ATTRS,*obj.a_attrs,*obj.b_attrs,*obj.c_attrs):
+            field = ogr.FieldDefn(attr,ogr.OFTString)
+            layer.CreateField(field)
+        
+
     ds = None
 
 def convert(s57path:str):
@@ -65,6 +141,8 @@ if __name__ == "__main__":
 
     _init()
 
+    if len(sys.argv) == 1:
+        exit(0)
     path = sys.argv[1]
     if os.path.isdir(path):
         print("converting entire folder")

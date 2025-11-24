@@ -614,7 +614,7 @@
           <Option/>
         </customproperties>
       </layer-tree-layer>
-      <layer-tree-layer patch_size="-1,-1" expanded="1" id="RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42" source="../data/s57.gpkg|geometrytype=LineString|layername=RADLINE" providerKey="ogr" name="RADLINE" legend_split_behavior="0" checked="Qt::Checked" legend_exp="">
+      <layer-tree-layer patch_size="-1,-1" expanded="1" id="RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42" source="../data/s57.gpkg|geometrytype=LineString|layername=RADLNE" providerKey="ogr" name="RADLNE" legend_split_behavior="0" checked="Qt::Checked" legend_exp="">
         <customproperties>
           <Option/>
         </customproperties>
@@ -1246,7 +1246,7 @@
       <item>RUNWAY_5f3121ee_dde6_4c7e_bada_f170fdc13ed2</item>
       <item>PYLONS_b1a9b6e8_c443_4134_8bf3_918a5a2690f4</item>
       <item>PYLONS_f95ea078_eb07_475a_b76e_a36c94a1b234</item>
-      <item>RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42</item>
+      <item>RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42</item>
       <item>RADRFL_687ae83a_6f8b_4b75_a0e8_b9e6674e2693</item>
       <item>RAPIDS_6dfc878c_0f10_4ae1_8b35_2094b88d8a31</item>
       <item>RAPIDS_69229aac_c561_4e74_a778_32fdb5fc6e26</item>
@@ -1437,7 +1437,7 @@
       <layer-setting tolerance="12" id="DOCARE_60e5ed7b_58e5_4ee7_92df_f7e131d21e8f" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
       <layer-setting tolerance="12" id="BCNSAW_fa0c152b_e9a7_4831_8c04_965d465bea22" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
       <layer-setting tolerance="12" id="ISTZNE_92515e18_f732_4e0f_b191_ad8ef05a7ff3" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
-      <layer-setting tolerance="12" id="RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
+      <layer-setting tolerance="12" id="RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
       <layer-setting tolerance="12" id="LNDRGN_9079c9c6_cb9f_4d1e_8a7a_9c31b0561e9e" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
       <layer-setting tolerance="12" id="RAPIDS_69229aac_c561_4e74_a778_32fdb5fc6e26" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
       <layer-setting tolerance="12" id="SLOGRD_ba4c4549_055e_47ce_8bd8_7a4cf7d21dea" enabled="0" minScale="0" maxScale="0" type="1" units="1"/>
@@ -2073,9 +2073,9 @@
           <legendlayerfile visible="1" isInOverview="0" layerid="RUNWAY__839a4906_5e51_437f_8e49_78cfd4bf556e"/>
         </filegroup>
       </legendlayer>
-      <legendlayer drawingOrder="-1" name="RADLINE" checked="Qt::Checked" showFeatureCount="0" open="true">
+      <legendlayer drawingOrder="-1" name="RADLNE" checked="Qt::Checked" showFeatureCount="0" open="true">
         <filegroup hidden="false" open="true">
-          <legendlayerfile visible="1" isInOverview="0" layerid="RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42"/>
+          <legendlayerfile visible="1" isInOverview="0" layerid="RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42"/>
         </filegroup>
       </legendlayer>
       <legendlayer drawingOrder="-1" name="RAPIDS" checked="Qt::Checked" showFeatureCount="0" open="true">
@@ -132897,12 +132897,12 @@ def my_form_open(dialog, layer, feature):
         <xmax>5.92642799999999959</xmax>
         <ymax>43.1233879999999985</ymax>
       </wgs84extent>
-      <id>RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42</id>
-      <datasource>../data/s57.gpkg|geometrytype=LineString|layername=RADLINE</datasource>
+      <id>RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42</id>
+      <datasource>../data/s57.gpkg|geometrytype=LineString|layername=RADLNE</datasource>
       <keywordList>
         <value/>
       </keywordList>
-      <layername>RADLINE</layername>
+      <layername>RADLNE</layername>
       <srs>
         <spatialrefsys nativeFormat="Wkt">
           <wkt>GEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal component of 3D system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
@@ -191980,7 +191980,7 @@ def my_form_open(dialog, layer, feature):
     <layer id="RUNWAY_5f3121ee_dde6_4c7e_bada_f170fdc13ed2"/>
     <layer id="PYLONS_b1a9b6e8_c443_4134_8bf3_918a5a2690f4"/>
     <layer id="PYLONS_f95ea078_eb07_475a_b76e_a36c94a1b234"/>
-    <layer id="RADLINE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42"/>
+    <layer id="RADLNE_facc4a8c_6685_40f6_89a3_2fa2ec12fd42"/>
     <layer id="RADRFL_687ae83a_6f8b_4b75_a0e8_b9e6674e2693"/>
     <layer id="RAPIDS_6dfc878c_0f10_4ae1_8b35_2094b88d8a31"/>
     <layer id="RAPIDS_69229aac_c561_4e74_a778_32fdb5fc6e26"/>
