@@ -5,8 +5,6 @@ from osgeo import gdal, ogr
 from pathlib import Path
 
 
-DATADIR = "data"
-
 class ENCManager:
     def __init__(self,datadir="data"):
         self.datadir: Path = Path(datadir)
@@ -33,7 +31,7 @@ class ENCManager:
         feature.SetField('name', os.path.basename(s57path))
         layer.CreateFeature(feature)
         enc_id = feature.GetFID()  # fid is ENC ID
-        ds = None
+        gpkg_ds = None
 
         src_ds: ogr.DataSource = ogr.Open(s57path)
         layer_names: list[str] = [layer.GetName() for layer in src_ds]
@@ -57,6 +55,30 @@ class ENCManager:
             accessMode='append',
         )
 
+    def remove(self,enc_id:int):
+        driver: ogr.Driver = ogr.GetDriverByName("GPKG")
+        ds: ogr.DataSource = driver.Open(str(self.gpkg_path),gdal.OF_UPDATE)
+
+        layers_to_update = []
+        for i in range(ds.GetLayerCount()):
+            lyr: ogr.Layer = ds.GetLayerByIndex(i)
+            lyr_name = lyr.GetName()
+            lyr_defn: ogr.FeatureDefn = lyr.GetLayerDefn()
+            if lyr_defn.GetFieldIndex('enc_id') != -1:
+                layers_to_update.append(lyr_name)
+
+        for layer_name in layers_to_update:
+            sql = f"DELETE FROM \"{layer_name}\" WHERE enc_id = {enc_id}"
+            try:
+                ds.ExecuteSQL(sql)
+                print(f"Deleted from layer: {layer_name}")
+            except Exception as e:
+                print(layer_name,enc_id,e)
+
+        ds.ExecuteSQL(f"DELETE FROM 'encs' WHERE fid = {enc_id}")
+        
+        ds = None
+
 
 if __name__ == "__main__":
     import sys
@@ -71,10 +93,18 @@ if __name__ == "__main__":
             encm.add(fullpath)
             print(f"Processed {i} / {count}")
 
-    path = sys.argv[1]
-    if os.path.isdir(path):
+    arg = sys.argv[1]
+    
+    try:
+        enc_id = int(arg)
+        encm.remove(enc_id)
+        exit()
+    except ValueError:
+        pass
+
+    if os.path.isdir(arg):
         print("converting entire folder")
-        add_folder(path)
+        add_folder(arg)
     else:
         print("converting file")
-        encm.add(path)
+        encm.add(arg)
