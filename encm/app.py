@@ -16,7 +16,7 @@ manager = ENCManager(_current_dir / ".." / "data")
 def get_charts():
     return jsonify(manager.charts)
 
-@app.route("/ecnm/api/add",methods=["POST"])
+@app.route("/ecnm/api/charts/add",methods=["POST"])
 def upload_chart():
     charts = request.files.getlist("files")
     base_cells = [chart.filename for chart in charts if chart.filename.endswith(".000")]
@@ -36,7 +36,7 @@ def upload_chart():
         "message":"charts was uploaded"
     })
 
-@app.route("/encm/api/remove",methods=["DELETE"])
+@app.route("/encm/api/charts/remove",methods=["DELETE"])
 def delete_chart():
     enc = request.json["enc"]
     try:
