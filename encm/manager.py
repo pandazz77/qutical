@@ -2,6 +2,7 @@ import os
 os.environ['OGR_SQLITE_JOURNAL'] = 'OFF' # speedup for append mode
 
 from osgeo import gdal, ogr
+import sqlite3
 from pathlib import Path
 
 
@@ -55,7 +56,13 @@ class ENCManager:
             accessMode='append',
         )
 
-    def remove(self,enc_id:int):
+    def remove(self,enc:int|str):
+        if type(enc) is int:
+            enc_id = enc
+        else:
+            enc_id =  self.charts[enc]["id"]
+            
+
         driver: ogr.Driver = ogr.GetDriverByName("GPKG")
         ds: ogr.DataSource = driver.Open(str(self.gpkg_path),gdal.OF_UPDATE)
 
@@ -79,11 +86,30 @@ class ENCManager:
         
         ds = None
 
+    @property
+    def charts(self):
+        conn = sqlite3.connect(str(self.gpkg_path))
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM 'encs'")
+        rows = cursor.fetchall()
+        conn.close()
+
+        result = {}
+        for row in rows:
+            enc_id = row[0]
+            name = row[1]
+            result[name] = {
+                "id":enc_id
+            }
+
+        return result
 
 if __name__ == "__main__":
     import sys
 
-    encm = ENCManager()
+    current_dir = Path(os.path.dirname(os.path.abspath(__file__)))
+
+    encm = ENCManager(current_dir / ".." / "data")
 
     def add_folder(s57folder:str):
         basecells = list(filter(lambda s: s.endswith(".000"),os.listdir(s57folder)))
@@ -92,6 +118,10 @@ if __name__ == "__main__":
             fullpath = os.path.join(s57folder,basecell)
             encm.add(fullpath)
             print(f"Processed {i} / {count}")
+
+    if len(sys.argv) == 1:
+        print(encm.charts)
+        exit()
 
     arg = sys.argv[1]
     

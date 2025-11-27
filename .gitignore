@@ -5,3 +5,6 @@ data/polygons
 symbology-style.db
 s57.gpkg
 *.qgs~
+
+.venv
+*__pycache__

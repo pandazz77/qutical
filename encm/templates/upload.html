@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ENC Chart Manager</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .chart-list { 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .chart-item { 
+            padding: 10px; 
+            border-bottom: 1px solid #eee; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chart-item:last-child { border-bottom: none; }
+        .chart-info { flex-grow: 1; }
+        .chart-name { font-weight: bold; }
+        .chart-id { color: #666; font-size: 0.9em; }
+        .delete-btn { 
+            background: #f44336; 
+            color: white; 
+            border: none; 
+            border-radius: 50%; 
+            width: 25px; 
+            height: 25px; 
+            font-size: 14px; 
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+        }
+        .delete-btn:hover { background: #d32f2f; }
+        .add-button { 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 50%; 
+            width: 40px; 
+            height: 40px; 
+            font-size: 20px; 
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .add-section { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            margin-bottom: 20px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 4px;
+            width: 60%;
+            max-width: 500px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover { color: black; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type=file] { width: 100%; padding: 8px; }
+        .upload-btn { 
+            background: #4CAF50; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        .upload-btn:hover { background: #45a049; }
+        .info { 
+            background: #f0f8ff; 
+            padding: 15px; 
+            border-radius: 4px; 
+            margin-bottom: 20px;
+        }
+        .note { color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ENC Chart Manager</h2>
+        
+        <div class="info">
+            <p><strong>Instructions:</strong></p>
+            <ul>
+                <li>Upload all related ENC chart files together</li>
+                <li>Include exactly one <code>.000</code> base cell file</li>
+                <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
+            </ul>
+        </div>
+        
+        <div class="chart-list" id="chartList">
+            <!-- Charts will be loaded via JavaScript -->
+        </div>
+        
+        <div class="add-section">
+            <button class="add-button" id="addButton">+</button>
+            <span>Add new chart</span>
+        </div>
+    </div>
+    
+    <!-- Modal Dialog -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Upload ENC Chart Files</h3>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="files">Select ENC Chart Files:</label>
+                    <input type="file" name="files" id="files" multiple required>
+                    <div class="note">Hold Ctrl/Cmd to select multiple files</div>
+                </div>
+                <button type="submit" class="upload-btn">Upload and Process</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Load charts on page load
+        function loadCharts() {
+            fetch('/ecnm/api/charts')
+                .then(response => response.json())
+                .then(data => {
+                    const chartList = document.getElementById('chartList');
+                    chartList.innerHTML = '';
+                    
+                    for (const [name, details] of Object.entries(data)) {
+                        const chartItem = document.createElement('div');
+                        chartItem.className = 'chart-item';
+                        chartItem.innerHTML = `
+                            <div class="chart-info">
+                                <div class="chart-name">${name}</div>
+                                <div class="chart-id">ID: ${details.id}</div>
+                            </div>
+                            <button class="delete-btn" data-chart-name="${name}">×</button>
+                        `;
+                        chartList.appendChild(chartItem);
+                    }
+                    
+                    // Add event listeners to delete buttons
+                    document.querySelectorAll('.delete-btn').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const chartName = this.getAttribute('data-chart-name');
+                            deleteChart(chartName);
+                        });
+                    });
+                })
+                .catch(error => console.error('Error loading charts:', error));
+        }
+        
+        // Function to delete a chart
+        function deleteChart(chartName) {
+            if (confirm(`Are you sure you want to delete chart "${chartName}"?`)) {
+                fetch('/encm/api/remove', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({enc: chartName})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        loadCharts(); // Refresh the chart list
+                    } else {
+                        alert('Error deleting chart: ' + (data.message || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Delete failed: ' + error);
+                });
+            }
+        }
+        
+        // Modal functionality
+        const modal = document.getElementById('uploadModal');
+        const btn = document.getElementById('addButton');
+        const span = document.querySelector('.close');
+        const form = document.getElementById('uploadForm');
+        
+        btn.onclick = function() {
+            modal.style.display = 'block';
+        }
+        
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Form submission
+        form.onsubmit = function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            
+            fetch('/ecnm/api/add', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Close modal and refresh chart list
+                    modal.style.display = 'none';
+                    loadCharts(); // Update chart list without page refresh
+                } else {
+                    alert('Error: ' + (data.message || 'Upload failed'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Upload failed: ' + error);
+            });
+        };
+        
+        // Load charts when page loads
+        document.addEventListener('DOMContentLoaded', loadCharts);
+    </script>
+</body>
+</html>
