@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ENC Chart Manager</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>ENC Chart Manager</h2>
+        
+        <div class="info">
+            <p><strong>Instructions:</strong></p>
+            <ul>
+                <li>Upload all related ENC chart files together</li>
+                <li>Include exactly one <code>.000</code> base cell file</li>
+                <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
+            </ul>
+        </div>
+        
+        <div class="chart-list" id="chartList">
+            <!-- Charts will be loaded via JavaScript -->
+        </div>
+        
+        <div class="add-section">
+            <button class="add-button" id="addButton">+</button>
+            <span>Add new chart</span>
+        </div>
+    </div>
+    
+    <!-- Modal Dialog -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Upload ENC Chart Files</h3>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="files">Select ENC Chart Files:</label>
+                    <input type="file" name="files" id="files" multiple required>
+                    <div class="note">Hold Ctrl/Cmd to select multiple files</div>
+                </div>
+                <button type="submit" class="upload-btn">Upload and Process</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

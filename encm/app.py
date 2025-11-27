@@ -47,8 +47,9 @@ def delete_chart():
     
 
 @app.route("/",methods=["GET"])
+@app.route("/encm",methods=["GET"])
 def index():
-    return render_template("upload.html")
+    return render_template("encm.html")
 
 if __name__ == '__main__':
     app.run(host="127.0.0.1", port=9081)

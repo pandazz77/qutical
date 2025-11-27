@@ -1,0 +1,100 @@
+body { font-family: Arial, sans-serif; margin: 40px; }
+.container { max-width: 800px; margin: 0 auto; }
+.chart-list { 
+    border: 1px solid #ddd; 
+    border-radius: 4px; 
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+.chart-item { 
+    padding: 10px; 
+    border-bottom: 1px solid #eee; 
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+}
+.chart-item:last-child { border-bottom: none; }
+.chart-info { flex-grow: 1; }
+.chart-name { font-weight: bold; }
+.chart-id { color: #666; font-size: 0.9em; }
+.delete-btn { 
+    background: #f44336; 
+    color: white; 
+    border: none; 
+    border-radius: 50%; 
+    width: 25px; 
+    height: 25px; 
+    font-size: 14px; 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+}
+.delete-btn:hover { background: #d32f2f; }
+.add-button { 
+    background: #4CAF50; 
+    color: white; 
+    border: none; 
+    border-radius: 50%; 
+    width: 40px; 
+    height: 40px; 
+    font-size: 20px; 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.add-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 4px;
+    width: 60%;
+    max-width: 500px;
+}
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close:hover { color: black; }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input[type=file] { width: 100%; padding: 8px; }
+.upload-btn { 
+    background: #4CAF50; 
+    color: white; 
+    padding: 10px 20px; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 16px;
+}
+.upload-btn:hover { background: #45a049; }
+.info { 
+    background: #f0f8ff; 
+    padding: 15px; 
+    border-radius: 4px; 
+    margin-bottom: 20px;
+}
+.note { color: #666; font-size: 0.9em; }
