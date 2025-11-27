@@ -1,7 +1,7 @@
 version: '3.9'
 services:
   qgis-server:
-    user: 1001:1001
+    # user: 1001:1001
     image: 3liz/qgis-map-server:3.44
     environment:
         # QGIS_OPTIONS_PATH: /projects
