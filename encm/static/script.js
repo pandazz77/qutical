@@ -1,3 +1,45 @@
+// Initialize OpenLayers map
+const qgisServerUrl = 'http://127.0.0.1:9080/ows';
+
+const wmsLayer = new ol.layer.Image({
+    source: new ol.source.ImageWMS({
+        url: qgisServerUrl,
+        params: {
+            'map': "S57v1",
+            'LAYERS': 'enc',
+            'VERSION': '1.3.0',
+            'FORMAT': 'image/png',
+            'TRANSPARENT': true
+        },
+        serverType: 'qgis',
+        crossOrigin: 'anonymous'
+    }),
+    opacity: 0.8
+});
+
+const map = new ol.Map({
+    target: 'map',
+    layers: [
+        new ol.layer.Tile({
+            source: new ol.source.OSM()
+        }),
+        wmsLayer
+    ],
+    view: new ol.View({
+        center: ol.proj.fromLonLat([0, 0]),
+        zoom: 2
+    })
+});
+
+// Handle map clicks
+map.on('singleclick', function(evt) {
+    const coordinate = ol.proj.toLonLat(evt.coordinate);
+    const lon = coordinate[0].toFixed(6);
+    const lat = coordinate[1].toFixed(6);
+    document.getElementById('info').innerHTML = 
+        `<strong>Clicked coordinates:</strong><br>${lon}, ${lat}`;
+});
+
 // Load charts on page load
 function loadCharts() {
     fetch('/ecnm/api/charts')
@@ -33,7 +75,7 @@ function loadCharts() {
 // Function to delete a chart
 function deleteChart(chartName) {
     if (confirm(`Are you sure you want to delete chart "${chartName}"?`)) {
-        fetch('/encm/api/charts/remove', {
+        fetch('/encm/api/remove', {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
@@ -81,7 +123,7 @@ form.onsubmit = function(e) {
     
     const formData = new FormData(form);
     
-    fetch('/ecnm/api/charts/add', {
+    fetch('/ecnm/api/add', {
         method: 'POST',
         body: formData
     })

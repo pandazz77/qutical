@@ -3,27 +3,35 @@
 <head>
     <title>ENC Chart Manager</title>
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v7.4.0/ol.css">
 </head>
 <body>
-    <div class="container">
-        <h2>ENC Chart Manager</h2>
-        
-        <div class="info">
-            <p><strong>Instructions:</strong></p>
-            <ul>
-                <li>Upload all related ENC chart files together</li>
-                <li>Include exactly one <code>.000</code> base cell file</li>
-                <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
-            </ul>
+    <div class="main-container">
+        <div class="map-container">
+            <div id="map"></div>
+            <div id="info" class="info-panel"></div>
         </div>
         
-        <div class="chart-list" id="chartList">
-            <!-- Charts will be loaded via JavaScript -->
-        </div>
-        
-        <div class="add-section">
-            <button class="add-button" id="addButton">+</button>
-            <span>Add new chart</span>
+        <div class="sidebar">
+            <h2>ENC Chart Manager</h2>
+            
+            <div class="info-box">
+                <p><strong>Instructions:</strong></p>
+                <ul>
+                    <li>Upload all related ENC chart files together</li>
+                    <li>Include exactly one <code>.000</code> base cell file</li>
+                    <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
+                </ul>
+            </div>
+            
+            <div class="chart-list" id="chartList">
+                <!-- Charts will be loaded via JavaScript -->
+            </div>
+            
+            <div class="add-section">
+                <button class="add-button" id="addButton">+</button>
+                <span>Add new chart</span>
+            </div>
         </div>
     </div>
     
@@ -43,6 +51,7 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/ol@v7.4.0/dist/ol.js"></script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
