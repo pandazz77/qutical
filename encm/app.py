@@ -21,7 +21,7 @@ def upload_chart():
     charts = request.files.getlist("files")
     base_cells = [chart.filename for chart in charts if chart.filename.endswith(".000")]
     if len(base_cells) > 1:
-        raise Exception("...")
+        return jsonify({"status":"error","message":"Multiple base cells was provided"}) , 500
     base_cell = base_cells[0]
 
     tmpdir = Path(tempfile.mkdtemp())

@@ -13,15 +13,8 @@
         </div>
         
         <div class="sidebar">
-            <h2>ENC Chart Manager</h2>
-            
-            <div class="info-box">
-                <p><strong>Instructions:</strong></p>
-                <ul>
-                    <li>Upload all related ENC chart files together</li>
-                    <li>Include exactly one <code>.000</code> base cell file</li>
-                    <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
-                </ul>
+            <div class="sidebar-header">
+                <h2>ENC Chart Manager</h2>
             </div>
             
             <div class="chart-list" id="chartList">
@@ -40,6 +33,15 @@
         <div class="modal-content">
             <span class="close">&times;</span>
             <h3>Upload ENC Chart Files</h3>
+            <div class="instructions-content">
+                <ul>
+                    <li>Upload all related ENC chart files together</li>
+                    <li>Include exactly one <code>.000</code> base cell file</li>
+                    <li>Supported formats: S57 ENC files (.000, .001, .002, etc.)</li>
+                    <li>Files must be from the same chart series</li>
+                    <li>Each chart series should be uploaded separately</li>
+                </ul>
+            </div>
             <form id="uploadForm" enctype="multipart/form-data">
                 <div class="form-group">
                     <label for="files">Select ENC Chart Files:</label>
@@ -48,6 +50,17 @@
                 </div>
                 <button type="submit" class="upload-btn">Upload and Process</button>
             </form>
+        </div>
+    </div>
+    
+    <!-- Chart Info Dialog -->
+    <div id="chartInfoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="chartInfoClose">&times;</span>
+            <h3>Chart Information</h3>
+            <div id="chartInfoContent">
+                <!-- Chart info will be loaded here -->
+            </div>
         </div>
     </div>
 

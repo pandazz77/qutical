@@ -54,16 +54,24 @@ function loadCharts() {
                 chartItem.innerHTML = `
                     <div class="chart-info">
                         <div class="chart-name">${name}</div>
-                        <div class="chart-id">ID: ${details.id}</div>
                     </div>
                     <button class="delete-btn" data-chart-name="${name}">×</button>
                 `;
+                
+                // Add click event to show chart info
+                chartItem.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('delete-btn')) {
+                        showChartInfo(name, details);
+                    }
+                });
+                
                 chartList.appendChild(chartItem);
             }
             
             // Add event listeners to delete buttons
             document.querySelectorAll('.delete-btn').forEach(button => {
-                button.addEventListener('click', function() {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevent chart info from showing
                     const chartName = this.getAttribute('data-chart-name');
                     deleteChart(chartName);
                 });
@@ -72,10 +80,26 @@ function loadCharts() {
         .catch(error => console.error('Error loading charts:', error));
 }
 
+// Function to show chart information
+function showChartInfo(name, details) {
+    const chartInfoModal = document.getElementById('chartInfoModal');
+    const chartInfoContent = document.getElementById('chartInfoContent');
+    
+    chartInfoContent.innerHTML = `
+        <h4>${name}</h4>
+        <div class="chart-details">
+            <p><strong>ID:</strong> ${details.id}</p>
+            <!-- Add more chart details here as needed -->
+        </div>
+    `;
+    
+    chartInfoModal.style.display = 'block';
+}
+
 // Function to delete a chart
 function deleteChart(chartName) {
     if (confirm(`Are you sure you want to delete chart "${chartName}"?`)) {
-        fetch('/encm/api/remove', {
+        fetch('/encm/api/charts/remove', {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
@@ -98,22 +122,31 @@ function deleteChart(chartName) {
 }
 
 // Modal functionality
-const modal = document.getElementById('uploadModal');
+const uploadModal = document.getElementById('uploadModal');
+const chartInfoModal = document.getElementById('chartInfoModal');
 const btn = document.getElementById('addButton');
-const span = document.querySelector('.close');
+const uploadClose = document.querySelector('#uploadModal .close');
+const chartInfoClose = document.getElementById('chartInfoClose');
 const form = document.getElementById('uploadForm');
 
 btn.onclick = function() {
-    modal.style.display = 'block';
+    uploadModal.style.display = 'block';
 }
 
-span.onclick = function() {
-    modal.style.display = 'none';
+uploadClose.onclick = function() {
+    uploadModal.style.display = 'none';
+}
+
+chartInfoClose.onclick = function() {
+    chartInfoModal.style.display = 'none';
 }
 
 window.onclick = function(event) {
-    if (event.target === modal) {
-        modal.style.display = 'none';
+    if (event.target === uploadModal) {
+        uploadModal.style.display = 'none';
+    }
+    if (event.target === chartInfoModal) {
+        chartInfoModal.style.display = 'none';
     }
 }
 
@@ -123,7 +156,7 @@ form.onsubmit = function(e) {
     
     const formData = new FormData(form);
     
-    fetch('/ecnm/api/add', {
+    fetch('/ecnm/api/charts/add', {
         method: 'POST',
         body: formData
     })
@@ -131,7 +164,7 @@ form.onsubmit = function(e) {
     .then(data => {
         if (data.status === 'success') {
             // Close modal and refresh chart list
-            modal.style.display = 'none';
+            uploadModal.style.display = 'none';
             loadCharts(); // Update chart list without page refresh
         } else {
             alert('Error: ' + (data.message || 'Upload failed'));
