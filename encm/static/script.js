@@ -33,7 +33,7 @@ function loadCharts() {
 // Function to delete a chart
 function deleteChart(chartName) {
     if (confirm(`Are you sure you want to delete chart "${chartName}"?`)) {
-        fetch('/encm/api/remove', {
+        fetch('/encm/api/charts/remove', {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',
@@ -81,7 +81,7 @@ form.onsubmit = function(e) {
     
     const formData = new FormData(form);
     
-    fetch('/ecnm/api/add', {
+    fetch('/ecnm/api/charts/add', {
         method: 'POST',
         body: formData
     })
