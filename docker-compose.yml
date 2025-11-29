@@ -24,3 +24,16 @@ services:
 
     ports:
     - "127.0.0.1:9080:8080"
+
+  qutical-encm:
+    build: ./encm
+    environment:
+      QUTICAL_CHARTS_DIR: /data
+    volumes:
+      - type: bind
+        source: "./data"
+        target: /data
+        read_only: false
+
+    ports:
+      - "127.0.0.1:9081:8080"

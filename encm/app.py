@@ -6,11 +6,15 @@ from pathlib import Path
 import tempfile
 import shutil
 
+if "QUTICAL_CHARTS_DIR" in os.environ:
+    ENCM_DIR = os.environ["QUTICAL_CHARTS_DIR"]
+else:
+    _current_dir = Path(os.path.dirname(os.path.abspath(__file__)))
+    ENCM_DIR = _current_dir / ".." / "data"
 
 app = Flask("ENCmanager",static_folder="static")
 CORS(app)
-_current_dir = Path(os.path.dirname(os.path.abspath(__file__)))
-manager = ENCManager(_current_dir / ".." / "data")
+manager = ENCManager(ENCM_DIR)
 
 @app.route("/ecnm/api/charts", methods=["GET"])
 def get_charts():
@@ -52,4 +56,4 @@ def index():
     return render_template("encm.html")
 
 if __name__ == '__main__':
-    app.run(host="127.0.0.1", port=9081)
+    app.run(host="0.0.0.0", port=8080)
