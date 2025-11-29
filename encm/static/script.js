@@ -1,5 +1,4 @@
-// Initialize OpenLayers map
-const qgisServerUrl = 'http://127.0.0.1:9080/ows';
+// qgisServerUrl initialized in html
 
 const wmsLayer = new ol.layer.Image({
     source: new ol.source.ImageWMS({

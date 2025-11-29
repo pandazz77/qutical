@@ -5,12 +5,7 @@ import os
 from pathlib import Path
 import tempfile
 import shutil
-
-if "QUTICAL_CHARTS_DIR" in os.environ:
-    ENCM_DIR = os.environ["QUTICAL_CHARTS_DIR"]
-else:
-    _current_dir = Path(os.path.dirname(os.path.abspath(__file__)))
-    ENCM_DIR = _current_dir / ".." / "data"
+from const import ENCM_DIR, QGIS_SERVER_URL
 
 app = Flask("ENCmanager",static_folder="static")
 CORS(app)
@@ -53,7 +48,7 @@ def delete_chart():
 @app.route("/",methods=["GET"])
 @app.route("/encm",methods=["GET"])
 def index():
-    return render_template("encm.html")
+    return render_template("encm.html", qgis_server_url=QGIS_SERVER_URL)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8080)

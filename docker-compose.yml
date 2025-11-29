@@ -1,11 +1,8 @@
 version: '3.9'
 services:
   qgis-server:
-    # user: 1001:1001
     image: 3liz/qgis-map-server:3.44
     environment:
-        # QGIS_OPTIONS_PATH: /projects
-        QUTICAL_CHARTS_DIR: /data
         QGSRV_CACHE_ROOTDIR: /projects
         QGSRV_SERVER_WORKERS: "1"
         QGSRV_LOGGING_LEVEL: DEBUG
@@ -29,6 +26,7 @@ services:
     build: ./encm
     environment:
       QUTICAL_CHARTS_DIR: /data
+      QGIS_SERVER_URL: "http://127.0.0.1:9080/ows"
     volumes:
       - type: bind
         source: "./data"
