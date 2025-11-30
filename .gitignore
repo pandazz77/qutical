@@ -8,3 +8,4 @@ s57.gpkg
 
 .venv
 *__pycache__
+.untracked
